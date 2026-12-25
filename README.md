@@ -5,8 +5,11 @@
 - 블로그: https://l-wanderer01.github.io/TIL/
 - 글쓰기 템플릿: [TEMPLATE.md](TEMPLATE.md)
 
-새 글은 카테고리 폴더(`_os`, `_network`, `_database`, `_datastructure`, `_algorithm`) 아래에
+새 글은 카테고리 폴더(`_os`, `_network`, `_database`, `_datastructure`, `_algorithm`, `_backend`, `_ai`) 아래에
 `TEMPLATE.md`를 복사해 작성 후 `main`에 push하면 아래 목록과 사이트가 자동으로 갱신됩니다.
+
+- [학습 현황 대시보드](https://l-wanderer01.github.io/TIL/learning/)
+- [학습 기록 및 PR 운영 가이드](docs/LEARNING_WORKFLOW.md)
 
 <!-- TIL-INDEX:START -->
 ### Network
@@ -16,5 +19,8 @@
 - [RDBMS vs NoSQL](_database/RDBMS_vs_NoSQL.md) (2026-08-26)
 - [DB 트랜잭션 격리수준](_database/DB_트랜잭션_격리수준.md) (2026-08-25)
 - [인덱스란 무엇인가?](_database/인덱스란.md) (2026-08-24)
+
+### Backend
+- [Retry Storm이 발생하는 이유와 방지 방법](_backend/Retry_Storm.md) (2026-12-25)
 
 <!-- TIL-INDEX:END -->

@@ -1,0 +1,95 @@
+---
+layout: page
+title: 학습 현황
+permalink: /learning/
+---
+<link rel="stylesheet" href="{{ '/assets/css/learning.css' | relative_url }}">
+{%- assign all_til = site.os | concat: site.network | concat: site.database | concat: site.datastructure | concat: site.algorithm | concat: site.backend | concat: site.ai -%}
+{%- assign sorted_til = all_til | sort: "date" | reverse -%}
+{% assign assessed = 0 %}
+{% assign provisional = 0 %}
+{% assign confirmed = 0 %}
+{% assign score_total = 0 %}
+{% assign scheduled = 0 %}
+{% for item in sorted_til %}
+  {% assign study = nil %}
+  {% if item.learning_id %}{% assign study = site.data.learning.topics[item.learning_id] %}{% endif %}
+  {% assign latest = study.history | last %}
+  {% if latest %}
+    {% assign assessed = assessed | plus: 1 %}
+    {% if latest.provisional %}
+      {% assign provisional = provisional | plus: 1 %}
+    {% else %}
+      {% assign confirmed = confirmed | plus: 1 %}
+      {% assign score_total = score_total | plus: latest.score %}
+    {% endif %}
+  {% endif %}
+  {% if study.next_review %}{% assign scheduled = scheduled | plus: 1 %}{% endif %}
+{% endfor %}
+<div class="learning-dashboard">
+  <p class="learning-intro">Backend · AI · CS 노트의 이해도와 복습을 관리합니다. 점수는 실제 제출 답변을 바탕으로 한 학습용 평가입니다.</p>
+  <div class="learning-stats">
+    <div class="learning-stat"><span>전체 학습 노트</span><strong>{{ sorted_til.size }}</strong><small>평가 {{ assessed }}개 · 미평가 {{ sorted_til.size | minus: assessed }}개</small></div>
+    <div class="learning-stat"><span>평균 이해도</span><strong>{% if confirmed > 0 %}{{ score_total | times: 1.0 | divided_by: confirmed | round: 1 }}<small>/5</small>{% else %}—{% endif %}</strong><small>확정 {{ confirmed }}개 · 잠정 {{ provisional }}개 제외</small></div>
+    <div class="learning-stat"><span>오늘까지 복습</span><strong id="learning-due-count">—</strong><small>예정 {{ scheduled }}개 · 한국 시간</small></div>
+  </div>
+
+  <h2>복습 일정</h2>
+  <p class="learning-muted">1·3·7·14일 간격으로 다시 확인하며, 오답은 다음 날 복습합니다.</p>
+  {% if scheduled == 0 %}<p>현재 예정된 복습이 없습니다.</p>{% else %}
+  <div class="learning-table-wrap">
+    <table class="learning-table">
+      <thead><tr><th scope="col">주제</th><th scope="col">이해도</th><th scope="col">복습 예정일</th></tr></thead>
+      <tbody id="learning-review-list">
+        {% for item in sorted_til %}
+          {% assign study = nil %}
+          {% if item.learning_id %}{% assign study = site.data.learning.topics[item.learning_id] %}{% endif %}
+          {% assign latest = study.history | last %}
+          {% if study.next_review %}
+          <tr data-review-date="{{ study.next_review | escape }}">
+            <td><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a><small class="learning-muted learning-category">{{ item.category | escape }}</small></td>
+            <td>{% if latest %}{{ latest.score }}/5{% if latest.provisional %} <span class="learning-badge is-provisional">잠정</span>{% endif %}{% else %}미평가{% endif %}</td>
+            <td><time datetime="{{ study.next_review | escape }}">{{ study.next_review | escape }}</time> <span class="learning-review-status"></span></td>
+          </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+  <noscript><p>자동 복습 상태와 정렬을 보려면 JavaScript를 활성화하세요. 예정일과 평가 이력은 위아래 표에서 확인할 수 있습니다.</p></noscript>
+
+  <h2>주제별 이해도와 변화</h2>
+  <p class="learning-muted">이력의 각 점은 한 번의 평가를 뜻합니다. 빈 원은 잠정 평가입니다. 점수는 1~5이며 미평가는 0점으로 처리하지 않습니다.</p>
+  <div class="learning-topics">
+    {% for item in sorted_til %}
+      {% assign study = nil %}
+      {% if item.learning_id %}{% assign study = site.data.learning.topics[item.learning_id] %}{% endif %}
+      {% assign latest = study.history | last %}
+      {% if latest %}
+      <article class="learning-topic">
+        <div class="learning-topic-heading"><div><small>{{ item.category | escape }}</small><h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3></div><strong class="learning-score">{{ latest.score }}/5{% if latest.provisional %}<small>잠정</small>{% endif %}</strong></div>
+        <meter min="0" max="5" value="{{ latest.score }}" aria-label="최근 평가 {{ latest.score }}점{% if latest.provisional %}, 잠정{% endif %}">{{ latest.score }}/5</meter>
+        {% assign first = study.history | first %}
+        {% assign delta = latest.score | minus: first.score %}
+        <p class="learning-muted">최초 {{ first.score }}/5{% if first.provisional %} (잠정){% endif %} · {% if study.history.size > 1 %}변화 {% if delta > 0 %}+{% endif %}{{ delta }}점{% else %}첫 평가 · 추이 미측정{% endif %}</p>
+        {% include learning_trend.html history=study.history %}
+        <details>
+          <summary>평가 이력 ({{ study.history.size }}회)</summary>
+          <div class="learning-table-wrap"><table class="learning-table learning-history"><thead><tr><th scope="col">날짜</th><th scope="col">점수</th><th scope="col">평가 근거</th></tr></thead><tbody>
+          {% for entry in study.history reversed %}<tr><td><time datetime="{{ entry.date | escape }}">{{ entry.date | escape }}</time></td><td>{{ entry.score }}/5{% if entry.provisional %} 잠정{% endif %}</td><td>{{ entry.note | escape }}</td></tr>{% endfor %}
+          </tbody></table></div>
+        </details>
+      </article>
+      {% endif %}
+    {% endfor %}
+    {% if assessed == 0 %}<p>아직 평가 데이터가 없습니다. 답변을 제출한 뒤 평가 기록을 추가하면 이곳에서 확인할 수 있습니다.</p>{% endif %}
+  </div>
+  <details class="learning-rubric">
+    <summary>평가 기준 (1–5점)</summary>
+    <ol><li>개념 혼동</li><li>핵심 정의 일부 설명</li><li>동작 원리와 조건 설명</li><li>실무 적용 및 트레이드오프 설명</li><li>새로운 상황에 적용하고 검증</li></ol>
+    <p>AI의 학습용 평가이며 객관적인 시험 점수는 아닙니다. 답변 없는 날에는 점수를 생성하지 않습니다.</p>
+  </details>
+  <p><a href="{{ '/' | relative_url }}">← 전체 학습 노트</a></p>
+</div>
+<script src="{{ '/assets/js/learning.js' | relative_url }}" defer></script>
