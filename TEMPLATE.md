@@ -3,6 +3,7 @@ title: "질문 형태로 제목 작성 (예: 인덱스란 무엇인가?)"
 date: YYYY-MM-DD
 tags: [키워드1, 키워드2]
 # 이해도를 관리할 때만 learning_id: unique-ascii-topic-id 추가
+# 평가 이력은 _data/learning.json schema v2로 관리 (docs/LEARNING_WORKFLOW.md 참고)
 ---
 
 ## Q. 질문을 한 문장으로

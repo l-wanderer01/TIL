@@ -1,9 +1,10 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "topics": {
     "retry-storm": {
       "next_review": "2026-12-26",
-      "history": [
+      "history": [],
+      "legacy_history": [
         {
           "id": "2026-12-25-initial",
           "date": "2026-12-25",
@@ -16,7 +17,8 @@
     },
     "rdbms-nosql": {
       "next_review": "2026-12-26",
-      "history": [
+      "history": [],
+      "legacy_history": [
         {
           "id": "2026-12-25-initial",
           "date": "2026-12-25",

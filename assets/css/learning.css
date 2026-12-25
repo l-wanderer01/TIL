@@ -43,3 +43,13 @@
 @media(max-width:560px) { .learning-home {flex-wrap:wrap;} .learning-stats {grid-template-columns:1fr;} .learning-stat {padding:12px;} }
 .learning-categories {display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 16px;padding:0;}
 .learning-categories li {padding:3px 8px;border:1px solid #dbe5e8;border-radius:5px;color:#526775;font-size:.8rem;}
+.learning-partial {display:inline-block;font-size:.72em;font-weight:500;color:#80501c;}
+.learning-score {white-space:normal;overflow-wrap:anywhere;font-size:1.2rem;}
+.learning-score .learning-partial {display:block;}
+.learning-phases {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px;font-size:.85rem;margin:12px 0;}
+.learning-phases dt {font-weight:600;color:var(--learn-muted);}
+.learning-phases dd {margin:0;overflow-wrap:anywhere;}
+.learning-event {border-top:1px solid var(--learn-border);padding-top:10px;}
+.learning-event h4 {font-size:.9rem;margin-bottom:6px;}
+.learning-event p {font-size:.85rem;}
+.learning-legacy summary {font-size:.85rem;}

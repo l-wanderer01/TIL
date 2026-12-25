@@ -31,3 +31,14 @@ jobs:
           destination: ./_site
       - name: Check rendered site and internal links
         run: python3 tests/check_built_site.py
+      - name: Inject synthetic partial and complete assessments (CI only)
+        run: |
+          python3 tests/fixture_learning.py
+          python3 scripts/validate_learning.py
+      - name: Build synthetic assessment fixture
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Validate synthetic rendered site
+        run: python3 tests/check_built_site.py

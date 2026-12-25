@@ -30,7 +30,7 @@ title: Home
     <strong>[{{ item.category | escape }}]</strong>
     <a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
     <span class="learning-muted">({{ item.date | date: "%Y-%m-%d" }})</span>
-    {% if latest %}<span class="learning-badge{% if latest.provisional %} is-provisional{% endif %}">{{ latest.score }}/5{% if latest.provisional %} 잠정{% endif %}</span>{% endif %}
+    {% if study %}<span class="learning-badge">{% include learning_score.html entry=latest %}</span>{% endif %}
   </li>
 {% endfor %}
 </ul>

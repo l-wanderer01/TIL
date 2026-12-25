@@ -1,20 +1,23 @@
-{%- assign marks = include.history -%}
+{%- assign marks = include.history | where_exp: 'mark', 'mark.total != nil' -%}
 {%- assign intervals = marks.size | minus: 1 -%}
+{% if marks.size > 0 %}
 <div class="learning-chart">
   <svg viewBox="0 0 320 132" role="img" aria-label="평가 순서별 이해도 변화. 상세 점수와 날짜는 평가 이력 표 참조.">
-    {% for level in (1..5) %}
-      {% assign y = 5 | minus: level | times: 22 | plus: 14 %}
+    {% for step in (0..5) %}
+      {% assign level = step | times: 20 %}
+      {% assign y = 100 | minus: level | times: 0.88 | plus: 14 | round: 2 %}
       <line x1="26" y1="{{ y }}" x2="309" y2="{{ y }}" class="learning-gridline"/>
       <text x="14" y="{{ y | plus: 4 }}" text-anchor="middle">{{ level }}</text>
     {% endfor %}
     {% if intervals > 0 %}
-      <polyline class="learning-line" points="{% for mark in marks %}{% assign x = forloop.index0 | times: 280.0 | divided_by: intervals | plus: 28 | round: 2 %}{% assign y = 5 | minus: mark.score | times: 22 | plus: 14 %}{{ x }},{{ y }} {% endfor %}"/>
+      <polyline class="learning-line" points="{% for mark in marks %}{% assign x = forloop.index0 | times: 280.0 | divided_by: intervals | plus: 28 | round: 2 %}{% assign y = 100 | minus: mark.total | times: 0.88 | plus: 14 | round: 2 %}{{ x }},{{ y }} {% endfor %}"/>
     {% endif %}
     {% for mark in marks %}
       {% if intervals == 0 %}{% assign x = 168 %}{% else %}{% assign x = forloop.index0 | times: 280.0 | divided_by: intervals | plus: 28 | round: 2 %}{% endif %}
-      {% assign y = 5 | minus: mark.score | times: 22 | plus: 14 %}
-      <circle cx="{{ x }}" cy="{{ y }}" r="4" class="learning-point{% if mark.provisional %} is-provisional{% endif %}"><title>{{ mark.date | escape }} · {{ mark.score }}/5{% if mark.provisional %} (잠정){% endif %}</title></circle>
+      {% assign y = 100 | minus: mark.total | times: 0.88 | plus: 14 | round: 2 %}
+      <circle cx="{{ x }}" cy="{{ y }}" r="4" class="learning-point"><title>{{ mark.date | escape }} · {{ mark.total }}/100 · {{ mark.kind | escape }}</title></circle>
     {% endfor %}
     {% if intervals > 0 %}<text x="28" y="124" text-anchor="start">1차</text><text x="308" y="124" text-anchor="end">{{ marks.size }}차</text>{% else %}<text x="168" y="124" text-anchor="middle">1차</text>{% endif %}
   </svg>
 </div>
+{% endif %}

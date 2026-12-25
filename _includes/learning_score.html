@@ -1,0 +1,6 @@
+{%- if include.entry -%}
+  {%- if include.entry.total != nil -%}{{ include.entry.total }}/100
+  {%- else -%}{{ include.entry.earned }}/{{ include.entry.assessed_max }} <span class="learning-partial">부분 평가</span>
+  {%- endif -%}
+{%- else -%}미평가
+{%- endif -%}
