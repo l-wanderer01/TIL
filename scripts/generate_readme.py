@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""_os, _network, _database, _datastructure, _algorithm 폴더를 스캔해
+"""_os, _network, _database, _datastructure, _algorithm, _backend, _ai 폴더를 스캔해
 README.md의 TIL-INDEX 마커 사이 내용을 카테고리별 목록으로 갱신한다."""
 import re
 from pathlib import Path
@@ -15,6 +15,8 @@ CATEGORY_DIRS = {
     "_database": "Database",
     "_datastructure": "DataStructure",
     "_algorithm": "Algorithm",
+    "_backend": "Backend",
+    "_ai": "AI",
 }
 
 FRONT_MATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)

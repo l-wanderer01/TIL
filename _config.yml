@@ -21,6 +21,12 @@ collections:
   algorithm:
     output: true
     permalink: /:collection/:name/
+  backend:
+    output: true
+    permalink: /:collection/:name/
+  ai:
+    output: true
+    permalink: /:collection/:name/
 
 defaults:
   - scope:
@@ -53,12 +59,26 @@ defaults:
     values:
       layout: post
       category: Algorithm
+  - scope:
+      path: ""
+      type: backend
+    values:
+      layout: post
+      category: Backend
+  - scope:
+      path: ""
+      type: ai
+    values:
+      layout: post
+      category: AI
 
 plugins:
   - jekyll-feed
 
 exclude:
   - scripts
+  - tests
+  - docs
   - README.md
   - TEMPLATE.md
   - Gemfile

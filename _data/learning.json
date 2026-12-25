@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "topics": {
+    "retry-storm": {
+      "next_review": "2026-12-26",
+      "history": [],
+      "legacy_history": [
+        {
+          "id": "2026-12-25-initial",
+          "date": "2026-12-25",
+          "score": 2,
+          "kind": "initial",
+          "provisional": true,
+          "note": "재시도 분산과 장애 전파는 인지. 제한 정책과 재실행 안전성 보완 필요."
+        }
+      ]
+    },
+    "rdbms-nosql": {
+      "next_review": "2026-12-26",
+      "history": [],
+      "legacy_history": [
+        {
+          "id": "2026-12-25-initial",
+          "date": "2026-12-25",
+          "score": 2,
+          "kind": "initial",
+          "provisional": true,
+          "note": "관계와 정합성은 인지. 질의 언어와 저장소의 구분, 선택 기준 보완 필요."
+        }
+      ]
+    }
+  }
+}

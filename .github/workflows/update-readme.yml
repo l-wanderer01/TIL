@@ -9,6 +9,8 @@ on:
       - "_database/**"
       - "_datastructure/**"
       - "_algorithm/**"
+      - "_backend/**"
+      - "_ai/**"
   workflow_dispatch:
 
 permissions:

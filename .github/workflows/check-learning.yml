@@ -1,0 +1,44 @@
+name: Check TIL changes
+
+on:
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate assessment data and tests
+        run: |
+          python3 scripts/validate_learning.py
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          node --test tests/learning.test.cjs
+      - name: Build with Jekyll (same builder as deployment)
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Check rendered site and internal links
+        run: python3 tests/check_built_site.py
+      - name: Inject synthetic partial and complete assessments (CI only)
+        run: |
+          python3 tests/fixture_learning.py
+          python3 scripts/validate_learning.py
+      - name: Build synthetic assessment fixture
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Validate synthetic rendered site
+        run: python3 tests/check_built_site.py
