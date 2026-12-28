@@ -75,6 +75,58 @@
           "note": "관계와 정합성은 인지. 질의 언어와 저장소의 구분, 선택 기준 보완 필요."
         }
       ]
+    },
+    "spring-bean-scope": {
+      "next_review": "2026-12-29",
+      "history": [
+        {
+          "id": "2026-12-28-initial-v2",
+          "date": "2026-12-28",
+          "kind": "initial",
+          "scores": {
+            "definition": 7,
+            "mechanism": 12,
+            "tradeoffs": null,
+            "application": null,
+            "communication": 10
+          },
+          "evidence": {
+            "definition": "Singleton 기본 설정을 인지했으나 Scope의 정의와 다른 종류 설명이 누락됨.",
+            "mechanism": "컨테이너의 객체 생성·DI·종료 과정은 설명했으나 인스턴스 재사용 및 생성 조건은 구체화하지 못함.",
+            "tradeoffs": null,
+            "application": null,
+            "communication": "생명주기 순서로 설명했으나 질문의 초점인 인스턴스 공유 범위가 부족함."
+          },
+          "earned": 29,
+          "assessed_max": 60,
+          "total": null,
+          "note": "최초 독립 답변에서 정의·원리·전달력 3개 항목 검증."
+        },
+        {
+          "id": "2026-12-28-post-learning-v2",
+          "date": "2026-12-28",
+          "kind": "post_learning",
+          "scores": {
+            "definition": 15,
+            "mechanism": 19,
+            "tradeoffs": 16,
+            "application": 15,
+            "communication": 12
+          },
+          "evidence": {
+            "definition": "Singleton 기본 설정과 Prototype 특성을 구분함. Scope 자체의 정의와 Bean 정의·컨테이너 단위 설명은 누락.",
+            "mechanism": "Prototype 조회 시 생성 및 소멸 관리 차이를 설명함. Singleton 재사용 원리의 구체화 필요.",
+            "tradeoffs": "객체 생성·관리 비용과 Service·Repository의 재사용을 선택 기준으로 설명함.",
+            "application": "Stateless 설계 및 Prototype 자원 정리 책임을 설명함. 변경 가능한 공유 상태와 동시성의 관계는 보완 필요.",
+            "communication": "기술 선택의 근거를 논리적으로 연결함. 핵심 정의와 일부 중복 표현 보완 필요."
+          },
+          "earned": 77,
+          "assessed_max": 100,
+          "total": 77,
+          "note": "학습 직후 독립 최종 답변 기준 5개 항목 검증."
+        }
+      ],
+      "legacy_history": []
     }
   }
 }
