@@ -21,6 +21,7 @@
 - [인덱스란 무엇인가?](_database/인덱스란.md) (2026-08-24)
 
 ### Backend
+- [Spring Bean의 Scope는 무엇인가?](_backend/Spring_Bean_Scope.md) (2026-12-28)
 - [Retry Storm이 발생하는 이유와 방지 방법](_backend/Retry_Storm.md) (2026-12-25)
 
 <!-- TIL-INDEX:END -->
