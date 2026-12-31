@@ -21,6 +21,7 @@
 - [인덱스란 무엇인가?](_database/인덱스란.md) (2026-08-24)
 
 ### Backend
+- [배포 직후 HTTP 502와 부하 증가 시 504는 어떻게 분석할까?](_backend/HTTP_502_504_Troubleshooting.md) (2026-12-31)
 - [같은 결제 웹훅이 동시에 들어오면 중복 지급을 어떻게 막을까?](_backend/Payment_Webhook_Idempotency.md) (2026-12-30)
 - [Spring Bean의 Scope는 무엇인가?](_backend/Spring_Bean_Scope.md) (2026-12-28)
 - [Retry Storm이 발생하는 이유와 방지 방법](_backend/Retry_Storm.md) (2026-12-25)
