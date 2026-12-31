@@ -127,6 +127,58 @@
         }
       ],
       "legacy_history": []
+    },
+    "payment-webhook-idempotency": {
+      "next_review": "2026-12-31",
+      "history": [
+        {
+          "id": "2026-12-30-initial-v2",
+          "date": "2026-12-30",
+          "kind": "initial",
+          "scores": {
+            "definition": 8,
+            "mechanism": 9,
+            "tradeoffs": null,
+            "application": 8,
+            "communication": 10
+          },
+          "evidence": {
+            "definition": "중복 결제 방지 목적을 인지했으나 결제 요청과 결제 결과 웹훅의 중복 지급을 구분하지 못함.",
+            "mechanism": "주문번호를 식별자로 제안했으나 동시 조회와 지급 사이의 원자적 처리 방법은 설명하지 못함.",
+            "tradeoffs": null,
+            "application": "클라이언트 측 제한 우회 가능성을 고려했으나 웹훅 재전송과 다중 서버 처리는 누락됨.",
+            "communication": "클라이언트에서 서버로 이어지는 순서는 명확하나 중복 지급이라는 핵심 요구사항이 부족함."
+          },
+          "earned": 35,
+          "assessed_max": 80,
+          "total": null,
+          "note": "최초 독립 답변 기준 4개 항목 부분 평가. 동시성 제어 기술 비교는 미평가."
+        },
+        {
+          "id": "2026-12-30-post-learning-v2",
+          "date": "2026-12-30",
+          "kind": "post_learning",
+          "scores": {
+            "definition": 16,
+            "mechanism": 17,
+            "tradeoffs": null,
+            "application": 9,
+            "communication": 12
+          },
+          "evidence": {
+            "definition": "결제 한 건당 쿠폰 한 번이라는 멱등성 요구사항을 구체화함.",
+            "mechanism": "결제 ID의 UNIQUE 제약과 트랜잭션을 제안했으나 동시 INSERT 처리 및 중복 키 오류 대응은 구체화되지 않음.",
+            "tradeoffs": null,
+            "application": "작업 중 실패를 고려했으나 로컬 롤백과 보상 작업을 혼동하고 커밋 후 응답 유실·재전송 대응을 누락함.",
+            "communication": "가정을 명시하고 제약 조건과 트랜잭션을 간결하게 연결함. 장애 처리 설명의 정확성 보완 필요."
+          },
+          "earned": 54,
+          "assessed_max": 80,
+          "total": null,
+          "note": "학습 직후 독립 최종 답변 기준 4개 항목 부분 평가. 기술 비교 및 선택 근거는 최종 답변에서 미검증."
+        }
+      ],
+      "legacy_history": []
     }
   }
 }
