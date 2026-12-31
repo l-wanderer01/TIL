@@ -179,6 +179,35 @@
         }
       ],
       "legacy_history": []
+    },
+    "http-502-504-troubleshooting": {
+      "next_review": "2027-01-01",
+      "history": [
+        {
+          "id": "2026-12-31-post-learning-v2",
+          "date": "2026-12-31",
+          "kind": "post_learning",
+          "scores": {
+            "definition": 15,
+            "mechanism": 15,
+            "tradeoffs": null,
+            "application": 14,
+            "communication": 12
+          },
+          "evidence": {
+            "definition": "502의 비정상 응답 가능성과 504의 적시 응답 실패를 구분함. 502에서 연결 실패 가능성과 유효한 HTTP 오류 응답의 구분은 보완 필요.",
+            "mechanism": "프록시 로그와 백엔드 응답 과정, 외부 API·DB 응답 지연을 연결함. TCP 연결 수립 실패와 요청이 실제 도달했는지를 구분하는 설명은 부족함.",
+            "tradeoffs": null,
+            "application": "배포 직후 서버 준비 여부와 부하 시 외부 API·DB 처리 시간을 확인하는 가설을 제시함. upstream 주소·포트 및 구체적인 관측 지표, 대응 후 재검증은 누락됨.",
+            "communication": "오류 유형별 확인 방법을 일관된 순서로 설명함. 일부 단정적 표현과 구체적인 검증 기준은 보완 필요."
+          },
+          "earned": 56,
+          "assessed_max": 80,
+          "total": null,
+          "note": "학습 후 독립 최종 답변에서 정의·원리·실무 적용·전달력 4개 항목 검증. 대응 방법 비교 및 선택은 미평가."
+        }
+      ],
+      "legacy_history": []
     }
   }
 }
